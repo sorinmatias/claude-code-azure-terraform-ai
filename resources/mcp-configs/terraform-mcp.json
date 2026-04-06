@@ -1,0 +1,50 @@
+{
+  "_comment": "HashiCorp Official Terraform MCP Server",
+  "_source": "https://github.com/hashicorp/terraform-mcp-server",
+  "_docs": "https://developer.hashicorp.com/terraform/mcp-server",
+
+  "mcpServers": {
+    "terraform": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "hashicorp/terraform-mcp-server"
+      ],
+      "_note": "Requires Docker. For HCP Terraform workspace management, add TFE env vars below."
+    },
+    "terraform-with-hcp": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "-e", "TFE_ADDRESS=${TFE_ADDRESS}",
+        "-e", "TFE_TOKEN=${TFE_TOKEN}",
+        "hashicorp/terraform-mcp-server"
+      ],
+      "_note": "Set TFE_ADDRESS and TFE_TOKEN as environment variables. Use app.terraform.io for HCP Terraform."
+    },
+    "terraform-binary": {
+      "command": "/usr/local/bin/terraform-mcp-server",
+      "args": ["stdio"],
+      "_note": "Download binary from: https://github.com/hashicorp/terraform-mcp-server/releases"
+    }
+  },
+
+  "_tools_available": [
+    "list_providers - Search Terraform Registry providers",
+    "get_provider_docs - Get current documentation for a resource/datasource",
+    "list_modules - Search module registry",
+    "get_module_details - Get module inputs, outputs, usage examples",
+    "list_workspaces - HCP TF/TFE workspaces (needs TFE_TOKEN)",
+    "create_workspace - Create new workspace",
+    "update_workspace - Update workspace settings",
+    "delete_workspace - Delete workspace",
+    "manage_variables - Create/update workspace variables"
+  ],
+
+  "_use_cases_for_azure_engineers": [
+    "Get current azurerm provider documentation (no more stale training data)",
+    "Find AVM-equivalent modules in the Registry",
+    "Manage HCP Terraform workspaces for multi-environment deployments",
+    "Get accurate module inputs/outputs from the Registry"
+  ]
+}

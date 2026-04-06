@@ -1,0 +1,36 @@
+# Claude Code local settings (personal permissions, local paths — never commit)
+.claude/settings.local.json
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+.terraform/
+.terraform.lock.hcl
+tfplan
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets and credentials
+*.env
+.env
+.env.*
+secrets.tfvars
+*secrets*
+credentials.json
+service-account-key.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+*.swo
+
+# Logs
+*.log

@@ -1,0 +1,117 @@
+{
+  "_token_efficiency_note": "Default model is Sonnet (not Opus) — agents declare their own model. Override with claude --model=claude-opus-4-6 only for architectural/decision sessions.",
+  "model": "claude-sonnet-4-6",
+
+  "permissions": {
+    "allow": [
+      "Bash(terraform:*)",
+      "Bash(az:*)",
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(checkov:*)",
+      "Bash(tfsec:*)",
+      "Bash(infracost:*)",
+      "Bash(kubectl:*)",
+      "Bash(helm:*)",
+      "Bash(flux:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(docker:*)",
+      "Read(*)",
+      "Edit(*)",
+      "Write(*)"
+    ],
+    "deny": [
+      "Bash(terraform destroy:*)",
+      "Bash(az ad app delete:*)",
+      "Bash(az role assignment delete:*)"
+    ]
+  },
+
+  "_mcp_loading_note": "TOKEN COST: Each enabled MCP server adds startup tokens every session. Only enable what you need. Use per-session override: claude mcp add/remove. Full stack costs ~8-15K tokens before you type.",
+
+  "mcpServers": {
+    "_usage_guide": {
+      "_note": "Selectively enable MCPs per task type. See profiles below.",
+      "_terraform_writing": "Enable: terraform only",
+      "_ado_sprint_work": "Enable: azure-devops only",
+      "_full_platform_day": "Enable: terraform + azure-devops + github",
+      "_disable_all": "Start with: claude --no-mcp for pure code editing tasks"
+    },
+
+    "terraform": {
+      "_when_to_enable": "Enable when writing/fixing Terraform — provides live AzureRM provider docs",
+      "_token_cost": "~2-3K tokens startup overhead — only enable for Terraform sessions",
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "hashicorp/terraform-mcp-server"
+      ],
+      "_hcp_note": "Add -e TFE_ADDRESS=<address> -e TFE_TOKEN=<token> for workspace management"
+    },
+
+    "azure-devops": {
+      "_when_to_enable": "Enable for sprint management, PR reviews, pipeline work — not for pure Terraform sessions",
+      "_token_cost": "~3-5K tokens startup — domain flags control what loads (-d work -d git etc)",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/azure-devops-mcp",
+        "--org", "YOUR_ADO_ORG",
+        "-d", "work",
+        "-d", "git",
+        "-d", "pipelines",
+        "-d", "core"
+      ],
+      "_minimal_note": "For board-only work use just: -d work -d core (saves ~1K tokens vs full load)"
+    },
+
+    "github": {
+      "_when_to_enable": "Enable when working with GitHub repos, PRs, or cross-repo search",
+      "_token_cost": "~1-2K tokens startup",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+
+    "filesystem": {
+      "_when_to_enable": "Only needed when working across directories outside the project",
+      "_token_cost": "Minimal but adds tool definitions to context",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "YOUR_DOCUMENTS_PATH"
+      ]
+    }
+  },
+
+  "_prompt_caching_note": "For API/pipeline use: set cache_control on system prompts, tool definitions, and stable reference docs. Cache hits = 90% discount. 1000 agent calls/day without caching wastes ~$4500/month at Opus pricing.",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Hook] Bash — check for destructive operations'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=\"${CLAUDE_TOOL_INPUT_FILE_PATH:-}\"; if [[ \"$FILE\" == *.tf ]]; then terraform fmt \"$FILE\" 2>/dev/null && echo '[Hook] terraform fmt applied'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

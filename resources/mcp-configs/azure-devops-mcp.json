@@ -1,0 +1,85 @@
+{
+  "_comment": "Microsoft Official Azure DevOps MCP Server",
+  "_source": "https://github.com/microsoft/azure-devops-mcp",
+  "_getting_started": "https://github.com/microsoft/azure-devops-mcp/blob/main/docs/GETTINGSTARTED.md",
+
+  "mcpServers": {
+    "azure-devops": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/azure-devops-mcp",
+        "--org", "YOUR_ADO_ORG_NAME",
+        "-d", "work",
+        "-d", "git",
+        "-d", "pipelines",
+        "-d", "core"
+      ],
+      "_note": "Replace YOUR_ADO_ORG_NAME. Run once interactively for browser auth cache."
+    },
+    "azure-devops-all-domains": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/azure-devops-mcp",
+        "--org", "YOUR_ADO_ORG_NAME",
+        "-d", "work",
+        "-d", "git",
+        "-d", "pipelines",
+        "-d", "core",
+        "-d", "wiki",
+        "-d", "search",
+        "-d", "testplan",
+        "-d", "advancedsecurity"
+      ],
+      "_note": "All domains — higher token usage. Use only when all features needed."
+    },
+    "azure-devops-token-auth": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@microsoft/azure-devops-mcp",
+        "--org", "YOUR_ADO_ORG_NAME",
+        "--authentication", "envvar",
+        "-d", "work",
+        "-d", "git",
+        "-d", "pipelines"
+      ],
+      "env": {
+        "ADO_MCP_AUTH_TOKEN": "${ADO_PAT_TOKEN}"
+      },
+      "_note": "For CI/automation. Set ADO_PAT_TOKEN as environment variable."
+    }
+  },
+
+  "_domains": {
+    "core": "Projects, teams, members",
+    "work": "Work items, boards, sprints, backlogs, WIQL queries",
+    "git": "Repositories, PRs, branches, commits, diffs",
+    "pipelines": "Pipeline definitions, runs, approvals, environments",
+    "wiki": "Wiki pages, attachments",
+    "search": "Cross-organisation search",
+    "testplan": "Test plans, suites, test cases",
+    "advancedsecurity": "Security scanning results"
+  },
+
+  "_authentication": {
+    "interactive": "Default — browser auth, credentials cached locally",
+    "envvar": "Set ADO_MCP_AUTH_TOKEN + --authentication envvar flag, for CI",
+    "pat_scopes_needed": [
+      "Work Items: Read & Write",
+      "Code: Read & Write",
+      "Build: Read & Execute",
+      "Release: Read & Write"
+    ]
+  },
+
+  "_power_workflows": [
+    "Morning standup: show my sprint items",
+    "Create/update work items from terminal",
+    "Check pipeline failure reasons",
+    "Review open PRs",
+    "Generate sprint summaries",
+    "WIQL queries for team metrics"
+  ]
+}

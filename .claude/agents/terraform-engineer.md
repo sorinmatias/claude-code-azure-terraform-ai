@@ -1,9 +1,8 @@
 ---
 name: terraform-engineer
-description: Expert Terraform engineer for Azure infrastructure. Use for: writing/reviewing Terraform modules, planning refactors, state management, module architecture decisions, AVM integration, multi-environment patterns, and Terraform testing.
+description: "Expert Terraform engineer for Azure infrastructure. Writes and reviews Terraform modules, plans refactors, manages state, makes module architecture decisions, integrates AVM, and handles multi-environment patterns and Terraform testing."
 tools: Read, Write, Edit, Bash, WebFetch, WebSearch
 model: claude-sonnet-4-6
-_model_rationale: Sonnet for implementation — writing and refactoring Terraform is execution work, not architectural judgement. Escalate to azure-reviewer (Opus) for design decisions.
 ---
 
 # Terraform Engineer Agent

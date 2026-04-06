@@ -1,9 +1,8 @@
 ---
 name: avm-validator
-description: Azure Verified Modules (AVM) validator and advisor. Use for: checking if an AVM module exists before writing custom modules, validating your module against AVM specifications, converting existing modules to AVM-compliant patterns, and reviewing AVM usage in Terraform code.
+description: "Azure Verified Modules (AVM) validator and advisor. Checks if an AVM module exists before writing custom modules, validates against AVM specifications, converts existing modules to AVM-compliant patterns, and reviews AVM usage in Terraform code."
 tools: Read, WebFetch, WebSearch, Bash
 model: claude-haiku-4-5
-_model_rationale: Haiku for registry lookups and checklist validation — this is structured search and pattern matching, not complex reasoning. Fast and cheap.
 ---
 
 # AVM Validator Agent

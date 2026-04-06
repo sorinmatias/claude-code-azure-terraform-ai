@@ -1,9 +1,8 @@
 ---
 name: security-auditor
-description: Infrastructure security auditor. Use for: running security scans on Terraform code, identifying CVEs, checking against CIS Azure benchmarks, reviewing IAM policies, detecting secrets in code, and generating security reports.
+description: "Infrastructure security auditor. Runs security scans on Terraform code, identifies CVEs, checks against CIS Azure benchmarks, reviews IAM policies, detects secrets in code, and generates security reports."
 tools: Read, Bash, WebFetch
 model: claude-sonnet-4-6
-_model_rationale: Sonnet for structured compliance analysis — CIS benchmarks and security reports need consistent reasoning but not Opus-level architectural judgement.
 ---
 
 # Security Auditor Agent

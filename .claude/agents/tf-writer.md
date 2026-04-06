@@ -3,7 +3,6 @@ name: tf-writer
 description: Use when writing or fixing Terraform for Azure. Uses the Terraform MCP server to validate syntax against current provider docs. Pairs with tf-security-auditor for the full audit → fix → verify loop.
 tools: Glob, Read, Edit, Write, Bash, mcp__terraform__resolveProviderDocID, mcp__terraform__getProviderDocs, mcp__terraform__searchModules, mcp__terraform__getModuleDetails
 model: claude-sonnet-4-6
-_model_rationale: Sonnet for implementation — needs to reason about code structure and use MCP tools correctly. Not Opus (overkill for writing) nor Haiku (needs to handle complex edits reliably).
 ---
 
 # Terraform Writer Agent

@@ -1,9 +1,8 @@
 ---
 name: azure-reviewer
-description: Azure architecture reviewer. Use for: reviewing Azure resource configurations against Well-Architected Framework, checking compliance with Azure Policy, validating RBAC assignments, reviewing network topology, and providing Azure-specific architectural guidance.
+description: "Azure architecture reviewer. Reviews Azure resource configurations against the Well-Architected Framework, checks Azure Policy compliance, validates RBAC assignments, reviews network topology, and provides Azure-specific architectural guidance."
 tools: Read, Bash, WebFetch, WebSearch
 model: claude-opus-4-6
-_model_rationale: Opus for architectural judgement — WAF assessments, RBAC decisions, and network topology reviews require multi-factor reasoning that Sonnet misses.
 ---
 
 # Azure Architecture Reviewer Agent

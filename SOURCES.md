@@ -41,6 +41,8 @@ Deduplicated and organised by category. Last verified: April 2026.
 | [wshobson/agents](https://github.com/wshobson/agents) | Multi-agent orchestration patterns for Claude Code |
 | [rohitg00/awesome-claude-code-toolkit](https://github.com/rohitg00/awesome-claude-code-toolkit) | 135 production-ready agents (also in awesome lists above) |
 | [alexcinovoj/claude-production-toolkit](https://github.com/alexcinovoj/claude-production-toolkit) | Anthropic hackathon winner — 27 agents, AgentShield (1,282 security tests) |
+| [safishamsi/graphify](https://github.com/safishamsi/graphify) | AI coding assistant skill — turns code, docs, videos, images into a queryable knowledge graph. 71.5x token efficiency, 25 language support, works with Claude Code/Codex/Cursor/Gemini CLI |
+| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 1000+ agent skills from official dev teams and community — Claude Code, Codex, Cursor, Gemini CLI compatible |
 
 ### Terraform — MCP Servers
 

@@ -205,6 +205,135 @@ claude --bare --agent=tf-security-auditor \
 
 ---
 
+## 5. Agent Teams — Built-In Parallel Execution
+
+> *"Anthropic dropped Agent Teams. You can now run multiple Claude agents in parallel with ZERO setup — it was fully built into Claude Code's binary."*
+
+### What Agent Teams Are
+
+Agent Teams is Claude Code's native multi-agent capability. You can spawn multiple agents to work in parallel **without any API code** — directly from the CLI or from within a Claude session.
+
+The parent agent acts as an orchestrator and spawns sub-agents (child agents) that run concurrently. Each child agent gets a focused task and its own tool set.
+
+### How to Trigger Parallel Agents
+
+**From a prompt (Claude decides to spawn):**
+```
+> Validate this Terraform module — run a security audit, AVM compliance check, and architecture review simultaneously
+```
+Claude will automatically spawn tf-security-auditor, avm-validator, and azure-reviewer as parallel sub-agents.
+
+**Explicit orchestration in your agent prompt:**
+```markdown
+---
+name: platform-orchestrator
+description: Full parallel validation pipeline for Terraform modules
+tools: Read, Bash
+---
+
+For the given module path, spawn these three agents simultaneously:
+1. tf-security-auditor — security findings
+2. avm-validator — AVM compliance
+3. azure-reviewer — architectural review
+
+Wait for all three to complete, then produce a single aggregated report.
+```
+
+### Security Note: MCP + Agent Teams
+When agent teams are enabled with MCP servers, each agent inherits tool access. Pin MCP servers explicitly per agent using the `tools:` frontmatter — never give child agents broader tool access than they need.
+
+---
+
+## 5b. Cross-Tool Agent Portability — The `.agent/` Folder
+
+> *"One portable `.agent/` folder works across 8 coding agent harnesses. Switch tools without losing a single lesson."*
+
+Your agent definitions can be shared across Claude Code, Codex, OpenClaw, Hermes Agent, Cursor, Factory Droid, Trae, and GitHub Copilot CLI — they all read from a common `.agent/` directory.
+
+### The Pattern
+
+```
+project-root/
+├── .agent/           ← shared across all tools
+│   ├── agents/       ← same agent definitions
+│   ├── skills/       ← same skills
+│   └── context.md    ← shared project context
+└── .claude/          ← Claude Code-specific (hooks, settings, rules)
+```
+
+**What to put where:**
+| Location | Purpose |
+|----------|---------|
+| `.agent/agents/` | Agent definitions readable by any tool |
+| `.agent/skills/` | Shared skills and workflows |
+| `.claude/agents/` | Claude Code-specific agents (hooks, advanced frontmatter) |
+| `.claude/rules/` | Claude Code glob-scoped rules (Claude only) |
+| `.claude/settings.json` | Claude Code settings and hooks |
+
+**Migration from `.claude/agents/` to `.agent/`:**
+```bash
+# Copy shared agents to .agent/ (keep .claude/agents/ for Claude-specific ones)
+mkdir -p .agent/agents
+cp .claude/agents/tf-security-auditor.md .agent/agents/
+cp .claude/agents/terraform-engineer.md .agent/agents/
+# Claude Code reads both locations
+```
+
+**Practical value:** If your team uses a mix of Cursor, Codex, and Claude Code, maintaining agents in `.agent/` means every developer gets consistent agent behaviour regardless of which tool they prefer.
+
+---
+
+## 5c. Agentmemory — Infinite Memory Between Sessions
+
+> *"You can now give Claude Code and Codex infinite memory."*
+
+Claude Code sessions reset context on close. Agentmemory solves this by externalising agent memory to a persistent store that any session can read and write.
+
+### How It Works
+
+```
+Session A                    Session B
+    │                            │
+    ├─ reads memory store        ├─ reads memory store
+    ├─ does work                 ├─ picks up where A left off
+    └─ writes findings to store  └─ writes new findings
+```
+
+### Patterns for Azure Platform Engineers
+
+**Memory via project files (built-in, no extra tooling):**
+```bash
+claude --agent=security-auditor
+> Audit modules/aks/ and save all findings to .agent/memory/security-findings.md
+> Also record: date, module version, findings count, and top 3 risks
+
+# Next session — findings persist
+claude --agent=tf-writer
+> Read .agent/memory/security-findings.md and fix all Critical findings
+```
+
+**Memory via Claude Code's native memory system (auto-memory):**
+```
+> Save this to memory: the AKS module uses Azure CNI Overlay, not basic CNI. 
+> The private cluster migration is blocked on DNS resolver deployment (ADO ticket #4521).
+```
+
+**Structured decision log:**
+```bash
+# .agent/memory/decisions.md — maintained by agents across sessions
+# Format: Date | Decision | Rationale | Status
+# 2026-04-22 | Use Azure CNI Overlay | Better pod density | ✅ Done
+# 2026-04-24 | Defer private cluster | DNS blocker #4521 | 🚧 Blocked
+```
+
+### Agentmemory Tool (External)
+For cross-tool memory (works with Claude Code, Codex, Cursor simultaneously):
+- **GitHub:** https://github.com/search?q=agentmemory (search for latest)
+- Store: local SQLite or vector store
+- Query: semantic search over past agent decisions
+
+---
+
 ## 5. Multi-Agent Orchestration
 
 ### The Power Pattern: Parallel Agents

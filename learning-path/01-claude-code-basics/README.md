@@ -103,7 +103,84 @@ Then after reviewing: *"Now make those changes."*
 
 ---
 
-## 4. Boris Cherny's 15 Power Tips (from Claude Code creator)
+## 4. Slash Command Reference — All 26+ Commands
+
+> *"If you're still 'prompting' Claude Code, you're missing the point. Here are 26 Claude Code shortcuts that most users don't know exist."*
+
+### Session Control
+| Command | What It Does |
+|---------|-------------|
+| `/clear` | Wipe context, start fresh — use when switching tasks |
+| `/compact` | Compress conversation history — use at turn 15+ |
+| `/context` | Show current context: tokens used, files loaded, MCPs active |
+| `/cost` | Show token cost for current session |
+| `/status` | Session health and current model |
+| `/tokens` | Token usage breakdown |
+
+### Navigation & Files
+| Command | What It Does |
+|---------|-------------|
+| `@filename` | Reference a file inline in your prompt |
+| `/add-dir` | Add another directory to Claude's context |
+| `/init` | Generate a CLAUDE.md for the current project |
+| `/memory` | View and edit Claude's persistent memory |
+
+### Execution Modes
+| Command | What It Does |
+|---------|-------------|
+| `/plan` | Enter Plan Mode — Claude plans without executing |
+| `/voice` | Voice input — hold spacebar to dictate |
+| `/bug` | Report a bug to Anthropic from the session |
+| `/doctor` | Diagnose Claude Code setup issues |
+
+### Agents & Skills
+| Command | What It Does |
+|---------|-------------|
+| `/agent agent-name` | Switch to a named agent |
+| `/plugin install` | Install a skill |
+| `/plugin list` | List installed skills |
+| `/plugin remove` | Remove a skill |
+
+### Configuration
+| Command | What It Does |
+|---------|-------------|
+| `/model` | Switch model for this session |
+| `/permissions` | View and edit tool permissions |
+| `/settings` | Open settings |
+| `/mcp` | Manage MCP server connections |
+| `/login` | Authenticate with Anthropic |
+| `/logout` | Sign out |
+| `/help` | List all available commands |
+| `/version` | Show Claude Code version |
+
+### Power Combos for Platform Engineers
+```bash
+# Start a focused Terraform session
+/clear
+/model claude-sonnet-4-6
+/agent terraform-engineer
+
+# Before a long session — check your budget
+/context
+/cost
+
+# Mid-session — getting long?
+/compact
+# Then continue
+
+# Switch from research to execution
+# End research session:
+> Summarise this conversation in bullet points
+# Copy the summary, then:
+/clear
+# Paste summary as first message in new session
+```
+
+---
+
+## 5. Boris Cherny's 15 Power Tips (from Claude Code creator)
+
+
 
 The following are directly from Boris Cherny (Anthropic), creator of Claude Code:
 
@@ -187,7 +264,7 @@ Static CLAUDE.md gets stale. MCP servers give Claude live data about your Azure 
 
 ---
 
-## 5. Non-Interactive Mode for CI/CD
+## 6. Non-Interactive Mode for CI/CD
 
 Claude Code can run headlessly in pipelines:
 
@@ -215,7 +292,7 @@ There's also a first-class ADO task:
 
 ---
 
-## 6. Multi-Session Workflow Pattern
+## 7. Multi-Session Workflow Pattern
 
 For large infrastructure projects, structure your sessions:
 

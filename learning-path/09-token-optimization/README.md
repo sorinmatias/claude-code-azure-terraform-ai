@@ -238,7 +238,43 @@ const response = await client.messages.create({
 
 ---
 
-### Habit 6: Web Search Token Cost
+### Habit 6: Typing Long Prompts (Voice Input as a Token Saver)
+
+> *"Speak your prompts. Don't type them."*
+
+**The problem:** When prompts are slow to type, engineers unconsciously abbreviate them. Abbreviated prompts produce worse results, leading to longer correction rounds — more tokens, more cost.
+
+**The fix — use voice input:**
+
+```bash
+# Built-in Claude Code voice (hold spacebar after /voice)
+/voice
+# Dictate your prompt hands-free — great when reviewing architecture diagrams
+
+# Or use Wisprflow (system-wide voice dictation, works in any app)
+# https://wisprflow.ai
+# Dictate into any terminal or text field
+```
+
+**Why voice saves tokens:**
+- You speak faster than you type — prompts are more complete and precise
+- Complete prompts → fewer follow-up correction turns
+- Fewer turns → less conversation history → lower per-session token cost
+- Works in any tool: terminal, VS Code, browser
+
+**The compound effect:**
+```
+Typed prompt (abbreviated) → vague result → 2-3 clarification turns = 5 turns total
+Spoken prompt (complete)   → precise result → 0 clarification turns = 1 turn total
+
+At 10,000 tokens/turn: 50K tokens vs 10K tokens for the same outcome.
+```
+
+**For Azure Platform Engineers:** Dictate Terraform review prompts, architecture questions, and PR feedback while switching between browser tabs — no typing required.
+
+---
+
+### Habit 7: Web Search Token Cost
 
 **The problem:**
 Native Claude web search is token-hungry. A research-heavy session doing native search can consume 50K–100K tokens per hour just on search overhead.

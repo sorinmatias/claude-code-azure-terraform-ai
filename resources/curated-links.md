@@ -30,6 +30,10 @@ All external resources organised by category. Verified and relevant as of April 
 | Claude Code Tutorial (No coding required) | https://ccforeveryone.com | Beginner |
 | Claude Code Beginner Crash Course (Udemy) | https://www.udemy.com/course/claudecode/ | Beginner |
 | Complete Guide to Building Skills (PDF) | https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf | Intermediate |
+| Learn Claude Code 0→100 in 11 videos (Playlist) | https://www.linkedin.com/posts/ved-prakash-meena_learn-claude-code-from-0-to-100-in-11-videos-share-7454016310524448769-aL2b | Beginner |
+| Learn Claude Code properly — 13 video playlist (Vikash Kumar) | https://www.linkedin.com/posts/vikashyavansh_learn-claude-code-properly-not-randomly-share-7453270230149005312-3x-t | Beginner-Int |
+| Go from beginner to master in 30 min — Boris Cherny | https://www.linkedin.com/posts/charlywargnier_go-from-beginner-to-claude-code-master-ugcPost-7452626730978246656-w3P6 | Beginner-Int |
+| VS Code Agent-First Development (6-episode series) | https://www.youtube.com/watch?v=uu4sf8z9n8c&list=PLj6YeMhvp2S4l1_iP4-pS6p7lgyqKo-Ix | Intermediate |
 
 ---
 
@@ -106,6 +110,19 @@ All external resources organised by category. Verified and relevant as of April 
 | Awesome Claude Code Toolkit | https://github.com/rohitg00/awesome-claude-code-toolkit | 135 agents, 64 skills |
 | obra/superpowers | https://github.com/obra/superpowers | 40k star SDLC agents |
 | Alex Cinovoj Hackathon Toolkit | https://lnkd.in/gjG-3XdK | Production toolkit |
+| graphify — codebase knowledge graphs | https://github.com/safishamsi/graphify | 71.5x token efficiency, 25 langs, multimodal |
+| VoltAgent Awesome Agent Skills Catalog | https://github.com/VoltAgent/awesome-agent-skills | 1000+ skills across Claude Code, Codex, Cursor, Gemini CLI |
+
+## Tools & Productivity
+
+| Resource | URL | What It Is |
+|----------|-----|-----------|
+| Wisprflow (voice dictation) | https://wisprflow.ai | System-wide voice input — dictate prompts in any tool |
+| Claude Routines (Anthropic) | https://www.anthropic.com | Automated workflow scheduling |
+| 26 Claude Code Shortcuts (Dustin Hauer) | https://www.linkedin.com/posts/dustinhauer_if-youre-still-prompting-claude-code-share-7453790360558022656-mwL0 | Full command reference |
+| How to stop hitting Claude limits — 23 tips | https://www.linkedin.com/posts/theanishajain_how-to-stop-hitting-claude-limits-in-5-mins-share-7451646179215417344-39dV | Token management |
+| SKILL.md naming convention explained | https://www.linkedin.com/posts/hiddedesmet_at-the-xebia-xke-this-week-we-spent-a-session-share-7452665384706666496-z_OX | Singular file, plural folder |
+| Shared .agent/ folder across 8 tools | https://www.linkedin.com/posts/shubhamsaboo_claude-code-openclaw-and-hermes-agent-can-share-7452184920191426560-lYG_ | Cross-tool agent portability |
 
 ---
 

@@ -94,6 +94,108 @@ claude --add-dir ~/.claude/projects/aks-upgrade-2026
 
 ---
 
+## 3. Graphify — Turn Your Codebase Into a Knowledge Graph
+
+> *"71.5x token efficiency vs reading raw files."*
+
+**GitHub:** https://github.com/safishamsi/graphify
+
+Graphify is an AI coding assistant skill that transforms a folder of mixed-media content (code, docs, PDFs, videos, images) into a queryable knowledge graph. Works as a skill for Claude Code, Codex, Cursor, and Gemini CLI.
+
+### How It Works
+
+Three-pass processing:
+1. **Code extraction** — tree-sitter AST parser extracts classes, functions, imports, call graphs (25 language support, fully local)
+2. **Media transcription** — faster-whisper transcribes audio/video locally with domain-aware prompts
+3. **Semantic analysis** — Claude sub-agents run parallel jobs, merge into a NetworkX graph with Leiden clustering
+
+### Why This Matters for Azure Platform Engineers
+
+| Problem | Graphify Solution |
+|---------|-----------------|
+| Large Terraform monorepo — hard to navigate | Build a knowledge graph of all modules, dependencies, call chains |
+| Onboarding new team members | Instant semantic map: "what calls this module?", "where is auth handled?" |
+| PR review — impact analysis | Graph-based cross-file relationships show what a change affects |
+| Legacy brownfield codebase | Surface hidden dependencies before refactoring |
+| Token budget — reading too many files | 71.5x token reduction vs raw file reads |
+
+### Using Graphify as a Claude Code Skill
+
+```bash
+# Install as a skill (check GitHub for current install method)
+npx skills add safishamsi/graphify
+
+# Then in session
+> Build a knowledge graph of modules/aks/ and answer: what resources does this module create?
+> What functions call the private_endpoint submodule?
+> Show me all dependencies for the storage module
+```
+
+### Integrate With Your Workflow
+
+```bash
+# Before a major refactor — understand blast radius
+claude
+> Use graphify to map all callers of modules/network/main.tf
+> Which modules would be affected if I change the vnet output names?
+
+# During brownfield import
+claude --agent=terraform-engineer
+> Build a knowledge graph of the existing infra and identify what's not in Terraform state
+```
+
+---
+
+## 3b. Structured Markdown Memory — Stop Grepping Your Own Decisions
+
+> *"Stop grepping your own project's markdown files to find 'what did we decide?'. The OFFICIAL tags stop meaning anything within weeks."*
+
+The insight: ad-hoc markdown note-taking creates an unqueryable mess. Claude Code can maintain **structured decision logs** that stay useful months later.
+
+### The Pattern: Agent-Maintained Decision Records
+
+Instead of: `decisions.md` with freeform notes → Claude can never find the answer
+
+Use: **structured ADR (Architecture Decision Record) format** maintained by agents:
+
+```markdown
+<!-- .agent/memory/decisions.md — agent-maintained, never freeform -->
+
+## ADR-001: AKS CNI Selection
+**Date:** 2026-04-22 | **Status:** ✅ Accepted | **Decider:** Platform Team
+**Decision:** Azure CNI Overlay (not basic kubenet)
+**Rationale:** Better pod density, supports Windows node pools, no IP exhaustion
+**Consequences:** Requires pod CIDR planning, incompatible with legacy NSG rules
+**Related:** ADR-003, ticket #4521
+
+## ADR-002: Private Cluster Timeline
+**Date:** 2026-04-24 | **Status:** 🚧 Deferred | **Blocker:** DNS resolver #4521
+**Decision:** Defer private cluster migration to Q3 2026
+**Rationale:** DNS Private Resolver not deployed — would break cluster API access
+```
+
+**Set up the pattern once:**
+```bash
+# In your CLAUDE.md:
+# When making or recording architecture decisions, append to .agent/memory/decisions.md 
+# using the ADR format. Never use freeform text in that file.
+
+claude
+> Record this decision: we chose Azure CNI Overlay for AKS. Reason: pod density and 
+> Windows node pool support. Append it to .agent/memory/decisions.md as an ADR.
+```
+
+**Query it later:**
+```
+> What did we decide about AKS CNI selection and why?
+> What decisions are currently blocked, and what are the blockers?
+> Show me all ADRs related to networking
+```
+
+Claude can now search and reason over your decision history — no more grepping.
+
+---
+
 ## 3. Multi-Agent Orchestration at Scale
 
 ### The Parallel Validation Pipeline
